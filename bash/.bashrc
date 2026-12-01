@@ -134,7 +134,6 @@ if [ -f ${HOME}/bin/cherrypick.sh ] ; then
 fi
 
 if [ -f ${HOME}/.local/bin/virtualenvwrapper.sh ] ; then
-  echo "Loading virtualenvwrapper.sh..."
   source ${HOME}/.local/bin/virtualenvwrapper.sh
 fi
 
@@ -153,5 +152,9 @@ fi
 
 if [ -r "${HOME}/.cargo/env" ] ; then
   . "$HOME/.cargo/env"
+fi
+
+if echo $- | grep -q i 2>/dev/null ; then
+  command -v fastfetch > /dev/null 2>&1 && fastfetch
 fi
 
