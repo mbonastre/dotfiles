@@ -151,3 +151,7 @@ if [ -x /home/linuxbrew/.linuxbrew/bin/brew ] ; then
   eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 fi
 
+if [ -r "${HOME}/.cargo/env" ] ; then
+  . "$HOME/.cargo/env"
+fi
+
