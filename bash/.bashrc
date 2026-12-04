@@ -154,7 +154,11 @@ if [ -r "${HOME}/.cargo/env" ] ; then
   . "$HOME/.cargo/env"
 fi
 
+#
+# Executa només en mode interactiu:
+#
 if echo $- | grep -q i 2>/dev/null ; then
+  nvm use 18 > .nvm/nvm-use-18.log 2>&1
   command -v fastfetch > /dev/null 2>&1 && fastfetch
 fi
 
